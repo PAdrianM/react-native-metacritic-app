@@ -1,16 +1,37 @@
 import { useEffect, useRef } from "react";
 import { StyleSheet, View, Text, Image, Animated } from "react-native";
+import PropTypes from "prop-types";
+import { Score } from "./Score";
 
 export function GameCard({ game }) {
   return (
-    <View key={game.slug} style={styles.card}>
-      <Image source={{ uri: game.image }} style={styles.image} />
-      <Text style={styles.title}>{game.title}</Text>
-      <Text style={styles.score}>{game.score}</Text>
-      <Text style={styles.description}>{game.description}</Text>
+    <View style={styles.card}>
+      <View style={styles.leftSection}>
+        <Image source={{ uri: game.image }} style={styles.image} />
+      </View>
+      
+      <View style={styles.rightSection}>
+        <Text style={styles.title} numberOfLines={2} ellipsizeMode="tail">
+          {game.title}
+        </Text>
+        <Score score={game.score} maxScore={100} />
+        <Text style={styles.description} numberOfLines={3} ellipsizeMode="tail">
+          {game.description}
+        </Text>
+      </View>
     </View>
   );
 }
+
+GameCard.propTypes = {
+  game: PropTypes.shape({
+    slug: PropTypes.string.isRequired,
+    image: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    score: PropTypes.number.isRequired,
+    description: PropTypes.string.isRequired,
+  }).isRequired,
+};
 
 export function AnimatedGameCard({ game, index }) {
    
@@ -32,13 +53,34 @@ export function AnimatedGameCard({ game, index }) {
     );
 }
 
+AnimatedGameCard.propTypes = {
+  game: PropTypes.shape({
+    slug: PropTypes.string.isRequired,
+    image: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    score: PropTypes.number.isRequired,
+    description: PropTypes.string.isRequired,
+  }).isRequired,
+  index: PropTypes.number.isRequired,
+};
+
 const styles = StyleSheet.create({
   card: {
+    flexDirection: "row",
     margin: 10,
     padding: 10,
     backgroundColor: "#f0f0f0",
     borderRadius: 10,
     marginBottom: 20,
+  },
+  leftSection: {
+    justifyContent: "center",
+    marginRight: 10,
+    flexShrink: 0,  // Evita que la imagen se comprima
+  },
+  rightSection: {
+    justifyContent: "center",
+    flexShrink: 1,  // Permite que se ajuste
   },
   image: {
     width: 107,
@@ -51,17 +93,14 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     marginTop: 10,
     textAlign: "center",
+        flexWrap: "wrap",  // Permite que el texto se envuelva
+
   },
   description: {
     fontSize: 18,
     marginTop: 10,
     textAlign: "center",
-  },
-  score: {
-    fontSize: 22,
-    marginTop: 10,
-    fontWeight: "bold",
-    textAlign: "center",
-    color: "green",
+        flexWrap: "wrap",  // Permite que el texto se envuelva
+
   },
 });

@@ -1,9 +1,9 @@
 /* eslint-disable react-native/no-inline-styles */
 import { useEffect, useState } from "react";
-import { FlatList, View, ScrollView, ActivityIndicator } from "react-native";
+import { FlatList, View, ActivityIndicator } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getLatestGames } from "../lib/metacritic-api";
-import { AnimatedGameCard, GameCard } from "./GameCard";
+import { AnimatedGameCard } from "./GameCard";
 import { Logo } from "../components/Logo";
 
 export function Main() {
