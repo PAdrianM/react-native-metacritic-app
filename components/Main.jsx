@@ -1,12 +1,9 @@
-/* eslint-disable react-native/no-inline-styles */
 import { useEffect, useState } from "react";
-import { Link } from "expo-router";
 import { FlatList, View, ActivityIndicator, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getLatestGames } from "../lib/metacritic-api";
 import { AnimatedGameCard } from "./GameCard";
-import { Logo } from "../components/Logo";
-import { InfoIcon } from "./Icons";
+import { Screen } from "./Screen";
 
 export function Main() {
   const [games, setGames] = useState([]);
@@ -24,29 +21,10 @@ export function Main() {
   };
 
   return (
+    <Screen>
     <View
-      style={{ paddingTop: insets.top, paddingBottom: insets.bottom, flex: 1 }}
+    // style={{ paddingTop: insets.top, paddingBottom: insets.bottom, flex: 1 }}
     >
-      <View
-        style={{
-          marginTop: 12,
-          marginBottom: 10,
-          alignItems: "center",
-          backgroundColor: "black",
-          borderRadius: 10,
-          padding: 10,
-        }}
-      >
-        <Logo />
-        <Link asChild href="/about">
-          <Pressable style={{ position: "absolute", right: 10, top: 15 }}>
-            {({ pressed }) => (
-              <InfoIcon color={pressed ? "#dfee0cff" : "white"} />
-            )}
-            <InfoIcon />
-          </Pressable>
-        </Link>
-      </View>
       {/* <Link href="/about" style={{ marginBottom: 10 }}>
         About
       </Link> */}
@@ -64,5 +42,6 @@ export function Main() {
         />
       )}
     </View>
+    </Screen>
   );
 }

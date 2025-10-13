@@ -105,6 +105,7 @@ const styles = StyleSheet.create({
   rightSection: {
     justifyContent: "center",
     flexShrink: 1, // Permite que se ajuste
+    flex: 1, // Ocupa el espacio restante
   },
   image: {
     width: 107,
